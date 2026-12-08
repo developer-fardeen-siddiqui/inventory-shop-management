@@ -1,0 +1,43 @@
+// Colors
+$primary: #4f46e5;
+$primary-hover: #4338ca;
+$secondary: #64748b;
+$success: #16a34a;
+$danger: #dc2626;
+$warning: #f59e0b;
+$white: #ffffff;
+$black: #000000;
+
+// Background
+$body-bg: #f8fafc;
+$sidebar-bg: #111827;
+$header-bg: #ffffff;
+
+// Text
+$text-primary: #1e293b;
+$text-secondary: #64748b;
+$border-color: #e2e8f0;
+
+// Layout
+$sidebar-width: 260px;
+$sidebar-collapsed-width: 72px;
+$header-height: 72px;
+$content-padding: 24px;
+
+// Typography
+$font-family: 'Inter', Arial, sans-serif;
+$font-size-base: 14px;
+
+// Border Radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+// Breakpoints
+$breakpoints: (
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    xxl: 1400px
+);
