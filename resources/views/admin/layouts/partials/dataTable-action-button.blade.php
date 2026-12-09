@@ -2,16 +2,16 @@
 
     @if (!empty($viewRoute))
         <li class="p-0 bg-transparent border-0 data-table-list-item list-group-item">
-            <a class="gap-2 view d-flex alialign-items-center text-green" href="{{ $viewRoute }}">
-                <img src="{{ Vite::asset('resources/images/view.svg') }}" alt="view">
+            <a class="gap-2 view d-flex align-items-center text-green" href="{{ $viewRoute }}">
+                <i class="bi bi-eye" aria-hidden="true"></i>
                 <span>{{ __('buttons.view') }}</span>
             </a>
         </li>
     @endif
     @if (!empty($editRoute))
         <li class="p-0 bg-transparent border-0 data-table-list-item list-group-item">
-            <a class="gap-2 edit d-flex alialign-items-center text-info" href="{{ $editRoute }}">
-                <img src="{{ Vite::asset('resources/images/edit.svg') }}" alt="edit">
+            <a class="gap-2 edit d-flex align-items-center text-info" href="{{ $editRoute }}">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
                 {{ __('buttons.edit') }}
             </a>
         </li>
@@ -37,8 +37,8 @@
                 <input type="hidden" name="_method" value="DELETE">
                 <input type="hidden" name="_token" value="{{ csrf_token() }}">
                 <button type="submit"
-                    class="gap-2 p-0 bg-transparent border-0 d-flex alialign-items-center text-dark-pink">
-                    <img src="{{ Vite::asset('resources/images/delete.svg') }}" alt="delete">
+                    class="gap-2 p-0 bg-transparent border-0 d-flex align-items-center text-dark-pink">
+                    <i class="bi bi-trash" aria-hidden="true"></i>
                     {{ __('buttons.delete') }}
                 </button>
             </form>

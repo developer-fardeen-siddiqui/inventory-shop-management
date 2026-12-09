@@ -12,6 +12,7 @@ export default defineConfig({
 
                 // Custom Admin Assets
                 'resources/scss/admin/admin.scss',
+                'resources/js/admin/admin.js',
             ],
             refresh: true,
         }),

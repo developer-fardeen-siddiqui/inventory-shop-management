@@ -40,7 +40,6 @@ class RoleDataTable extends DataTable
      */
     public function query(Role $model): QueryBuilder
     {
-                dd('sdfdsf');
 
         return $model->newQuery()->orderBy('id', 'ASC');
     }

@@ -5,6 +5,7 @@ import 'laravel-datatables-vite';
 
 window.$ = window.jQuery = $;
 window.DataTable = DataTable;
+DataTable.use($);
 
 
 $(document).ready(function () {

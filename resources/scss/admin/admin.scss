@@ -11,14 +11,13 @@
 @use 'variables' as *;
 
 // ========================================
-// Bootstrap Icons
+// Bootstrap & Icons
 // ========================================
 
+@import 'bootstrap/dist/css/bootstrap.min.css';
 @import 'bootstrap-icons/font/bootstrap-icons.css';
 
-
 // DataTables
-@import "bootstrap-icons/font/bootstrap-icons.css";
 @import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
 @import "datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css";
 @import "datatables.net-select-bs5/css/select.bootstrap5.css";
@@ -31,8 +30,6 @@
 *,
 *::before,
 *::after {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
@@ -241,6 +238,8 @@ a:focus-visible {
 
 .sidebar-menu {
     list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .sidebar-item {
@@ -1595,6 +1594,8 @@ a:focus-visible {
 .auth-features {
     ul {
         list-style: none;
+        margin: 0;
+        padding: 0;
         display: flex;
         flex-direction: column;
         gap: 16px;
