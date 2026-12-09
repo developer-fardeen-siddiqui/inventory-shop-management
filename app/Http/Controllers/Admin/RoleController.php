@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 
 use Illuminate\Http\Request;
-use App\DataTables\RolesDataTable;
+use App\DataTables\RoleDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Role\CreateRoleRequest;
 use App\Http\Requests\Admin\Role\UpdateRoleRequest;
@@ -36,7 +36,7 @@ class RoleController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(RolesDataTable $dataTable)
+    public function index(RoleDataTable $dataTable)
     {
         return $dataTable->render('admin.role.index');
     }
