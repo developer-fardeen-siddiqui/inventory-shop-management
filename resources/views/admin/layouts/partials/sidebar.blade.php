@@ -18,9 +18,9 @@
                 'title' => 'User Management',
                 'icon' => 'bi-people',
                 'children' => [
-                    'users' => 'Users List',
-                    'users/create' => 'Add User',
-                    'roles' => 'Roles & Permissions',
+                    'users/create' => 'Roles',
+                    'roles' => 'Permissions',
+                    'users' => 'Users',
                 ],
             ],
 

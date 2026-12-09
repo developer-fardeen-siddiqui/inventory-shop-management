@@ -10,7 +10,7 @@
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Login | Inventory Pro</title>
+    <title>{{__('labels.login')}} | {{__('labels.inventory_pro')}}</title>
 
     @vite('resources/scss/admin/admin.scss')
 
@@ -31,7 +31,7 @@
 
                 <i class="bi bi-box-seam"></i>
 
-                <span>Inventory Pro</span>
+                <span>{{ __('labels.inventory_pro') }}</span>
 
             </div>
 
@@ -41,12 +41,13 @@
                 <div class="auth-intro">
 
                     <h1>
-                        Manage your inventory smarter.
+                        {{__('labels.manage_your_inventory_smarter')}}
+                       
                     </h1>
 
                     <p>
-                        Everything you need to manage your
-                        stock, sales and business in one place.
+                        {{__('labels.everything_you_need_to_manage_your')}}
+                        {{__('labels.stock_sales_and_buisness_in_one_place')}}
                     </p>
 
                 </div>
@@ -58,22 +59,22 @@
 
                         <li>
                             <i class="bi bi-box-seam"></i>
-                            <span>Inventory Management</span>
+                            <span>{{__('labels.inventory_management')}}</span>
                         </li>
 
                         <li>
                             <i class="bi bi-cart3"></i>
-                            <span>Sales & Purchases</span>
+                            <span>{{__('labels.sales_and_purchases')}}</span>
                         </li>
 
                         <li>
                             <i class="bi bi-bar-chart"></i>
-                            <span>Real-time Reports</span>
+                            <span>{{__('labels.real_time_reports')}}</span>
                         </li>
 
                         <li>
                             <i class="bi bi-shield-check"></i>
-                            <span>Secure & Reliable</span>
+                            <span>{{__('labels.secure_and_reliable')}}</span>
                         </li>
 
                     </ul>
@@ -85,8 +86,8 @@
             {{-- Footer --}}
             <div class="auth-footer">
 
-                &copy; {{ date('Y') }} Inventory Pro.
-                All rights reserved.
+                &copy; {{ date('Y') }} {{ __('labels.inventory_pro') }}.
+               {{ __('labels.all_rights_reserved') }}
 
             </div>
 
@@ -103,9 +104,9 @@
                 {{-- Login Heading --}}
                 <div class="auth-heading">
 
-                    <h2>Welcome back!</h2>
+                    <h2>{{ __('labels.welcome_back') }}</h2>
 
-                    <p>Sign in to your account to continue.</p>
+                    <p>{{ __('labels.sign_in_to_your_account') }}</p>
 
                 </div>
 
@@ -122,7 +123,7 @@
 
                 {{-- Login Form --}}
                 <form method="POST"
-                      action="#"
+                      action="{{route('admin.post-login')}}"
                       class="auth-form">
 
                     @csrf
@@ -131,7 +132,7 @@
                     <div class="auth-form-group">
 
                         <label for="email">
-                            Email Address
+                            {{ __('labels.email_address') }}
                         </label>
 
                         <div class="auth-input-group
@@ -164,7 +165,7 @@
                     <div class="auth-form-group">
 
                         <label for="password">
-                            Password
+                            {{ __('labels.password') }}
                         </label>
 
                         <div class="auth-input-group
@@ -211,7 +212,7 @@
                                    value="1"
                                    {{ old('remember') ? 'checked' : '' }}>
 
-                            <span>Remember me</span>
+                            <span>{{ __('labels.remember_me') }}</span>
 
                         </label>
 
@@ -220,7 +221,7 @@
                             <a href="{{ route('password.request') }}"
                                class="auth-link">
 
-                                Forgot password?
+                                {{ __('labels.forgot_password') }}
 
                             </a>
 
@@ -232,7 +233,7 @@
                     <button type="submit"
                             class="auth-submit-btn">
 
-                        <span>Sign In</span>
+                        <span>{{ __('buttons.sign_in') }}</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -245,12 +246,12 @@
 
                     <div class="auth-bottom">
 
-                        Don't have an account?
+                        {{ __('labels.dont_have_account') }}
 
                         <a href="{{ route('register') }}"
                            class="auth-link">
 
-                            Create account
+                            {{ __('labels.create_account') }}
 
                         </a>
 

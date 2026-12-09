@@ -4,12 +4,8 @@
     <div class="header-left">
 
         {{-- Sidebar Toggle --}}
-        <button type="button"
-                class="sidebar-toggle"
-                id="sidebarToggle"
-                aria-label="Toggle sidebar"
-                aria-controls="adminSidebar"
-                aria-expanded="true">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar"
+            aria-controls="adminSidebar" aria-expanded="true">
 
             <i class="bi bi-list"></i>
 
@@ -20,10 +16,7 @@
 
             <i class="bi bi-search"></i>
 
-            <input type="search"
-                   id="globalSearch"
-                   placeholder="Search anything..."
-                   aria-label="Global search">
+            <input type="search" id="globalSearch" placeholder="Search anything..." aria-label="Global search">
 
         </div>
 
@@ -35,10 +28,8 @@
         {{-- Notifications --}}
         <div class="header-dropdown notification-dropdown">
 
-            <button type="button"
-                    class="header-icon-btn dropdown-toggle-btn"
-                    aria-label="Notifications"
-                    aria-expanded="false">
+            <button type="button" class="header-icon-btn dropdown-toggle-btn" aria-label="Notifications"
+                aria-expanded="false">
 
                 <i class="bi bi-bell"></i>
 
@@ -50,9 +41,9 @@
 
                 <div class="dropdown-heading">
 
-                    <h4>Notifications</h4>
+                    <h4>{{__('labels.notifications')}}</h4>
 
-                    <span>2 New</span>
+                    <span>2{{__('labels.new')}}</span>
 
                 </div>
 
@@ -66,11 +57,11 @@
 
                         <div class="notification-content">
 
-                            <h5>Low Stock Alert</h5>
+                            <h5>{{__('labels.low_stock_alert')}}</h5>
 
-                            <p>5 products are running low.</p>
+                            <p>{{__('messages.5_products_running_low')}}</p>
 
-                            <small>5 minutes ago</small>
+                            <small>{{__('labels.5_minutes_ago')}}</small>
 
                         </div>
 
@@ -84,11 +75,11 @@
 
                         <div class="notification-content">
 
-                            <h5>New Purchase</h5>
+                            <h5>{{__('labels.new_purchase')}}</h5>
 
-                            <p>Purchase successfully created.</p>
+                            <p>{{__('messages.purchase_successfully_created')}}</p>
 
-                            <small>10 minutes ago</small>
+                            <small>{{__('labels.10_minutes_ago')}}</small>
 
                         </div>
 
@@ -96,10 +87,9 @@
 
                 </div>
 
-                <a href="{{ url('admin/notifications') }}"
-                   class="notification-view-all">
+                <a href="{{ url('admin/notifications') }}" class="notification-view-all">
 
-                    View All Notifications
+                    {{__('labels.view_all_notifications')}}
 
                 </a>
 
@@ -112,10 +102,8 @@
         {{-- Profile Dropdown --}}
         <div class="header-dropdown account-dropdown">
 
-            <button type="button"
-                    class="header-profile dropdown-toggle-btn"
-                    aria-label="Account menu"
-                    aria-expanded="false">
+            <button type="button" class="header-profile dropdown-toggle-btn" aria-label="Account menu"
+                aria-expanded="false">
 
                 <div class="profile-avatar">
 
@@ -130,7 +118,7 @@
                     </span>
 
                     <span class="profile-role">
-                        My Account
+                       {{__('labels.my_account')}}
                     </span>
 
                 </div>
@@ -152,49 +140,40 @@
 
                 <div class="dropdown-divider"></div>
 
-                <a href="{{ url('admin/profile') }}"
-                   class="header-dropdown-item">
+                <a href="{{ url('admin/profile') }}" class="header-dropdown-item">
 
                     <i class="bi bi-person"></i>
 
-                    My Profile
+                  {{__('labels.my_profile')}}
 
                 </a>
 
-                <a href="{{ url('admin/settings/general') }}"
-                   class="header-dropdown-item">
+                <a href="{{ url('admin/settings/general') }}" class="header-dropdown-item">
 
                     <i class="bi bi-gear"></i>
 
-                    Account Settings
+                    {{__('labels.account_settings')}}
 
                 </a>
 
-                <a href="{{ url('admin/change-password') }}"
-                   class="header-dropdown-item">
+                <a href="{{ url('admin/change-password') }}" class="header-dropdown-item">
 
                     <i class="bi bi-shield-lock"></i>
 
-                    Change Password
+                    {{__('labels.change_password')}}
 
                 </a>
 
                 <div class="dropdown-divider"></div>
 
-                <form action="{{ url('logout') }}" method="POST">
 
-                    @csrf
 
-                    <button type="submit"
-                            class="header-dropdown-item logout-btn">
+                <a href="{{ route('admin.logout') }}" class="header-dropdown-item logout-btn">
+                    <i class="bi bi-box-arrow-right"></i>
+                    {{__('buttons.logout')}}
 
-                        <i class="bi bi-box-arrow-right"></i>
+                </a>
 
-                        Logout
-
-                    </button>
-
-                </form>
 
             </div>
 
