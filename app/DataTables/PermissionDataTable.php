@@ -52,7 +52,7 @@ class PermissionDataTable extends DataTable
             ->setTableId('permissions')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->dom("<'search-bar-wrapper'Bf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
+            ->dom("<'dt-buttons-wrapper'B><'search-bar-wrapper'lf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
             // ->dom('Bfrtip')
             ->orderBy(0);
         $buttons = [];
@@ -67,6 +67,7 @@ class PermissionDataTable extends DataTable
             'processing' => false,
             'language' => [
                 'searchPlaceholder' =>  __('labels.search_placeholder'),
+                'lengthMenu' => 'Show _MENU_ entries',
             ],
         ]);
     }

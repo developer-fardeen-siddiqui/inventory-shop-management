@@ -54,7 +54,7 @@ class RoleDataTable extends DataTable
             ->setTableId('roles')
             ->columns($this->getColumns())
             // For Adding div on the table start ===
-            ->dom("<'search-bar-wrapper'Bf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
+            ->dom("<'dt-buttons-wrapper'B><'search-bar-wrapper'lf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
             // For Adding div on the table end ===
             // ->dom('Bfrtip')
             ->minifiedAjax()
@@ -73,6 +73,7 @@ class RoleDataTable extends DataTable
             'processing' => false,
             'language' => [
                 'searchPlaceholder' => __('labels.search_placeholder'),
+                'lengthMenu' => 'Show _MENU_ entries',
             ],
         ]);
     }
