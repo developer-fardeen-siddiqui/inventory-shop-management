@@ -53,4 +53,6 @@ return [
     'phone_number' => 'Phone Number',
     'role' => 'Role',
     'status' => 'Status',
+    'enter_role_name' => 'Enter role name',
+    'select_all' => 'Select All',
 ];

@@ -5,4 +5,8 @@ return[
     'view' => 'View',
     'edit' => 'Edit',
     'delete' => 'Delete',
+    'back' => 'Back',
+    'create' => 'Create',
+    'save' => 'Save',
+    'cancel' => 'Cancel',
 ];

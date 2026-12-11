@@ -2,9 +2,11 @@ import './bootstrap';
 import $ from 'jquery';
 import DataTable from 'datatables.net-bs5';
 import 'laravel-datatables-vite';
+import Swal from 'sweetalert2';
 
 window.$ = window.jQuery = $;
 window.DataTable = DataTable;
+window.Swal = Swal;
 DataTable.use($);
 
 
@@ -185,4 +187,84 @@ $(document).ready(function () {
 
     });
 
+    // role permission nested tree start
+    // Parent checkbox change - toggle child checkboxes
+    $(".parent-checkbox").on("change", function () {
+        const parentId = $(this).val();
+        $('input.child-checkbox[data-parent-id="' + parentId + '"]').prop("checked", $(this).prop("checked"));
+        updateSelectAllStatus();
+    });
+
+    // "Select All" checkbox functionality
+    $("#select-all").on("change", function () {
+        $(".parent-checkbox, .child-checkbox").prop("checked", $(this).prop("checked"));
+    });
+
+    // Update "Select All" checkbox based on individual selections
+    function updateSelectAllStatus() {
+        const total = $(".parent-checkbox, .child-checkbox").length;
+        const checked = $(".parent-checkbox:checked, .child-checkbox:checked").length;
+        $("#select-all").prop("checked", total > 0 && total === checked);
+    }
+
+    // Child checkbox change - update parent checkbox and "Select All"
+    $(".child-checkbox").on("change", function () {
+        const parentId = $(this).data("parent-id");
+        const parentCheckbox = $('input.parent-checkbox[value="' + parentId + '"]');
+        parentCheckbox.prop("checked", $('input.child-checkbox[data-parent-id="' + parentId + '"]:checked').length > 0);
+        updateSelectAllStatus();
+    });
+
+    updateSelectAllStatus();
+    /// end role permission nested tree
+
+    // Toast Notification
+    window.showToast = function (msg, type = 'success', ms = 4000) {
+        if (!msg) return;
+        const err = type === 'error' || type === 'danger';
+        const $t = $(`<div class="admin-toast admin-toast-${err ? 'error' : 'success'} show" role="alert"><i class="bi ${err ? 'bi-exclamation-circle-fill' : 'bi-check-circle-fill'} admin-toast-icon"></i><div class="admin-toast-body"><div class="admin-toast-title">${err ? 'Error' : 'Success'}</div><div class="admin-toast-message"></div></div><button type="button" class="admin-toast-close" aria-label="Close"><i class="bi bi-x-lg"></i></button><div class="admin-toast-progress" style="animation-duration:${ms}ms"></div></div>`);
+        $t.find('.admin-toast-message').text(msg);
+        $('#adminToastContainer').append($t);
+        const hide = () => $t.fadeOut(200, () => $t.remove());
+        $t.find('.admin-toast-close').on('click', hide);
+        setTimeout(hide, ms);
+    };
+    const $toastBox = $('#adminToastContainer');
+    const successMsg = $toastBox.data('success-message');
+    if (sessionStorage.getItem('swalDeleted')) {
+        sessionStorage.removeItem('swalDeleted');
+        if (successMsg) {
+            Swal.fire({ title: 'Deleted!', text: successMsg, icon: 'success', confirmButtonColor: '#4f46e5' });
+        }
+    } else {
+        window.showToast(successMsg);
+    }
+    window.showToast($toastBox.data('error-message'), 'error');
+
+    // SweetAlert Delete Confirmation
+    $(document).on('submit', '.delete-confirm-form', function (e) {
+        e.preventDefault();
+        const form = this;
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#4f46e5',
+            cancelButtonColor: '#dc2626',
+            confirmButtonText: 'Yes, delete it!',
+        }).then((result) => {
+            if (result.isConfirmed) {
+                sessionStorage.setItem('swalDeleted', '1');
+                form.submit();
+            }
+        });
+    });
+
 });
+
+
+
+
+
+
