@@ -1,14 +1,13 @@
 <?php
-
 namespace App\DataTables;
 
+use App\Models\Role;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
-use App\Models\Role;
 
 class RoleDataTable extends DataTable
 {
@@ -20,14 +19,12 @@ class RoleDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         $user = auth()->user();
-
         return (new EloquentDataTable($query))
             ->addIndexColumn()
             ->addColumn('action', function ($row) use ($user) {
                 $editRoute = $user->can('role-edit') ? route('admin.role.edit', encrypt($row->id)) : '';
                 $deleteRoute = $user->can('role-delete') ? route('admin.role.destroy', encrypt($row->id)) : '';
                 $viewRoute = $user->can('role-show') ? route('admin.role.show', encrypt($row->id)) : '';
-
                 return view('admin.layouts.partials.dataTable-action-button', compact('editRoute', 'deleteRoute', 'viewRoute'));
             })
             ->setRowId('id');
@@ -40,7 +37,6 @@ class RoleDataTable extends DataTable
      */
     public function query(Role $model): QueryBuilder
     {
-
         return $model->newQuery()->orderBy('id', 'ASC');
     }
 
@@ -53,14 +49,9 @@ class RoleDataTable extends DataTable
         $dataTable = $this->builder()
             ->setTableId('roles')
             ->columns($this->getColumns())
-            // For Adding div on the table start ===
             ->dom("<'dt-buttons-wrapper'B><'search-bar-wrapper'lf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
-            // For Adding div on the table end ===
-            // ->dom('Bfrtip')
             ->minifiedAjax()
             ->orderBy(0);
-
-
         $buttons = [];
         if ($createRole) {
             $buttons[] = Button::make('add')
@@ -68,7 +59,6 @@ class RoleDataTable extends DataTable
                 ->text(__('labels.create_role'));
         }
         $dataTable->buttons($buttons);
-
         return $dataTable->parameters([
             'processing' => false,
             'language' => [

@@ -1,14 +1,13 @@
 <?php
 
 namespace App\DataTables;
-
+use App\Models\Permission;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
-use App\Models\Permission;
 
 class PermissionDataTable extends DataTable
 {
@@ -20,14 +19,12 @@ class PermissionDataTable extends DataTable
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
         $user = auth()->user();
-
         return (new EloquentDataTable($query))
             ->addIndexColumn()
             ->addColumn('action', function ($row) use ($user) {
                 $editRoute = $user->can('permission-edit') ? route('admin.permission.edit', encrypt($row->id)) : '';
                 $deleteRoute = $user->can('permission-delete') ? route('admin.permission.destroy', encrypt($row->id)) : '';
                 $viewRoute = $user->can('permission-show') ? route('admin.permission.show', encrypt($row->id)) : '';
-
                 return view('admin.layouts.partials.dataTable-action-button', compact('editRoute', 'deleteRoute', 'viewRoute'));
             })->setRowId('id');
     }
@@ -62,7 +59,6 @@ class PermissionDataTable extends DataTable
                 ->text(__('labels.create_permission'));
         }
         $dataTable->buttons($buttons);
-
         return $dataTable->parameters([
             'processing' => false,
             'language' => [

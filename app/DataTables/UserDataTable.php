@@ -1,17 +1,15 @@
 <?php
 
 namespace App\DataTables;
-
+use App\Enums\StatusEnum;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Vite;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Button;
 use Yajra\DataTables\Html\Column;
 use Yajra\DataTables\Services\DataTable;
-use App\Enums\StatusEnum;
-use App\Models\User;
-use Vite;
-
 
 class UserDataTable extends DataTable
 {
@@ -51,7 +49,6 @@ class UserDataTable extends DataTable
                     return '<img src=' . $profilePic . ' border="0" width="80" height="80" class="rounded-circle" />';
                 }
                 $defaultImage = Vite::asset(config('constants.default_image'));
-
                 return '<img src=' . $defaultImage . '>';
             })->rawColumns(['profile_pic', 'status'])
             ->addColumn('role', function ($row) {
@@ -85,9 +82,7 @@ class UserDataTable extends DataTable
             ->columns($this->getColumns())
             ->minifiedAjax()
             ->dom("<'search-bar-wrapper'Bf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
-            // ->dom('Bfrtip')
             ->orderBy(1);
-
         $buttons = [];
         if ($userCreate) {
             $buttons[] = Button::make('add')
@@ -95,7 +90,6 @@ class UserDataTable extends DataTable
                 ->text(__('labels.create_user'));
         }
         $dataTable->buttons($buttons);
-
         return $dataTable
             ->parameters([
                 'processing' => false,
