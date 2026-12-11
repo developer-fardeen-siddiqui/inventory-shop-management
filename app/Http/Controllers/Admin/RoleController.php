@@ -1,17 +1,14 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
-
-
-use Illuminate\Http\Request;
-use App\DataTables\RolesDataTable;
+use App\DataTables\RoleDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Role\CreateRoleRequest;
 use App\Http\Requests\Admin\Role\UpdateRoleRequest;
-use App\Interfaces\RoleRepositoryInterface;
 use App\Interfaces\PermissionRepositoryInterface;
+use App\Interfaces\RoleRepositoryInterface;
 use DB;
 use Exception;
+use Illuminate\Http\Request;
 
 
 
@@ -36,7 +33,7 @@ class RoleController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(RolesDataTable $dataTable)
+    public function index(RoleDataTable $dataTable)
     {
         return $dataTable->render('admin.role.index');
     }
@@ -64,23 +61,16 @@ class RoleController extends Controller
             'name',
         ]);
         try {
-
-
-            // Begin a database transaction
+            
             DB::beginTransaction();
-            // crete role
             $permissions = $this->permissionRepository->getAllPermisionFromRequest($request);
             $this->roleRepository->createRole($roleDetails, $permissions);
             DB::commit();
-            // Redirect with success message
             return redirect()
                 ->route('admin.role.index')
                 ->with('message', trans('app.data_created', ['action' => __('labels.role_permission')]));
         } catch (Exception $e) {
-            // Rollback the transaction in case of an exception
             DB::rollBack();
-
-            // Redirect back with error message and input data
             return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
@@ -129,22 +119,12 @@ class RoleController extends Controller
             $parentPermissions = $request->input('parents', []);
             $childPermissions = $request->input('children', []);
             $permissions = array_merge($parentPermissions, $childPermissions);
-
-            // Begin a database transaction
             DB::beginTransaction();
-
-            // Update the role details
             $this->roleRepository->updateRole($id, $roleDetails, $permissions);
-
-            // Commit the transaction
             DB::commit();
-
             return redirect()->route('admin.role.index')->with('message', trans('app.data_updated', ['action' => __('labels.role_permission')]));
         } catch (Exception $e) {
-            // Rollback the transaction in case of an exception
             DB::rollBack();
-
-            // Redirect back with error message and input data
             return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
@@ -160,7 +140,6 @@ class RoleController extends Controller
      */
     public function destroy($id)
     {
-
         $role = $this->roleRepository->deleteRoleById(decrypt($id));
         if (!$role) {
             $role->permissions->delete();

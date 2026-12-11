@@ -32,7 +32,25 @@ return [
     'my_profile' => 'My Profile',
     'account_settings' => 'Account Settings',
     'change_password' => 'Change Password',
-    
-
-
+    'roles' => 'Roles',
+    'create_role' => 'Create Role',
+    'create_permission' => 'Create Permission',
+    'role_permission' => 'Role & Permission',
+    'sr_no' => 'Sr. No.',
+    'name' => 'Name',
+    'created_at' => 'Created At',
+    'updated_at' => 'Updated At',
+    'action' => 'Action',
+    'search_placeholder' => 'Search...',
+    'permissions'=> 'Permissions',
+    'users' => 'Users',
+    'user' => 'User',
+    'create_user' => 'Create User',
+    'search' => 'Search...',
+    'id' => 'Sr. No.',
+    'profile_pic' => 'Profile Pic',
+    'email' => 'Email',
+    'phone_number' => 'Phone Number',
+    'role' => 'Role',
+    'status' => 'Status',
 ];

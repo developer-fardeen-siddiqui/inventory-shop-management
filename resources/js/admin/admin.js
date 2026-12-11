@@ -1,5 +1,12 @@
 import './bootstrap';
 import $ from 'jquery';
+import DataTable from 'datatables.net-bs5';
+import 'laravel-datatables-vite';
+
+window.$ = window.jQuery = $;
+window.DataTable = DataTable;
+DataTable.use($);
+
 
 $(document).ready(function () {
 

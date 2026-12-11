@@ -11,16 +11,16 @@
             [
                 'title' => 'Dashboard',
                 'icon' => 'bi-speedometer2',
-                'url' => 'dashboard',
+                'url' => 'admin.dashboard.index',
             ],
 
             [
                 'title' => 'User Management',
                 'icon' => 'bi-people',
                 'children' => [
-                    'users/create' => 'Roles',
-                    'roles' => 'Permissions',
-                    'users' => 'Users',
+                    'admin.role.index' => 'Roles',
+                    'admin.permission.index' => 'Permissions',
+                    'admin.users.index' => 'Users',
                 ],
             ],
 
@@ -142,12 +142,32 @@
             [
                 'title' => 'My Profile',
                 'icon' => 'bi-person-circle',
-                'url' => 'profile',
+                'url' => 'admin.edit-user-profile',
             ],
 
         ],
 
     ];
+
+    $resolveMenuUrl = static function (string $target): string {
+        return \Illuminate\Support\Facades\Route::has($target)
+            ? route($target)
+            : url('admin/' . ltrim($target, '/'));
+    };
+
+    $isMenuActive = static function (string $target): bool {
+        if (\Illuminate\Support\Facades\Route::has($target)) {
+            $pattern = \Illuminate\Support\Str::endsWith($target, '.index')
+                ? \Illuminate\Support\Str::replaceLast('.index', '.*', $target)
+                : $target;
+
+            return request()->routeIs($pattern);
+        }
+
+        $trimmed = ltrim($target, '/');
+
+        return request()->is('admin/' . $trimmed, 'admin/' . $trimmed . '/*');
+    };
 
 @endphp
 
@@ -156,7 +176,7 @@
     {{-- Sidebar Brand --}}
     <div class="sidebar-brand">
 
-        <a href="{{ url('admin/dashboard') }}"
+        <a href="{{ route('admin.dashboard.index') }}"
            class="sidebar-link-content"
            aria-label="Inventory Pro">
 
@@ -193,10 +213,7 @@
                                 array_keys($item['children'])
                             )
                             ->sortByDesc(fn ($path) => strlen($path))
-                            ->first(fn ($path) => request()->is(
-                                'admin/' . $path,
-                                'admin/' . $path . '/*'
-                            ));
+                            ->first(fn ($path) => $isMenuActive($path));
 
                             $isOpen = $activePath !== null;
 
@@ -243,7 +260,7 @@
 
                                     <li class="submenu-item">
 
-                                        <a href="{{ url('admin/' . $path) }}"
+                                        <a href="{{ $resolveMenuUrl($path) }}"
                                            class="submenu-link
                                            {{ $activePath === $path ? 'active' : '' }}">
 
@@ -264,14 +281,11 @@
                         {{-- Direct Menu --}}
                         <li class="sidebar-item">
 
-                            <a href="{{ url('admin/' . $item['url']) }}"
+                            <a href="{{ $resolveMenuUrl($item['url']) }}"
                                title="{{ $item['title'] }}"
                                aria-label="{{ $item['title'] }}"
                                class="sidebar-link
-                               {{ request()->is(
-                                   'admin/' . $item['url'],
-                                   'admin/' . $item['url'] . '/*'
-                               ) ? 'active' : '' }}">
+                               {{ $isMenuActive($item['url']) ? 'active' : '' }}">
 
                                 <span class="sidebar-link-content">
 
