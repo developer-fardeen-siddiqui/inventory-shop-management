@@ -7,6 +7,7 @@ return[
     'delete' => 'Delete',
     'back' => 'Back',
     'create' => 'Create',
+    'update' => 'Update',
     'save' => 'Save',
     'cancel' => 'Cancel',
 ];

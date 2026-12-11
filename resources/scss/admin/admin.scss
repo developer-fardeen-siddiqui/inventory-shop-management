@@ -1634,6 +1634,11 @@ a:focus-visible {
 // Theme Button Overrides
 // ========================================
 
+:root {
+    --bs-primary: #{$primary};
+    --bs-primary-rgb: 79, 70, 229;
+}
+
 .btn-primary {
     --bs-btn-bg: #{$primary};
     --bs-btn-border-color: #{$primary};
@@ -2013,5 +2018,65 @@ a:focus-visible {
         padding: 7px 16px !important;
         font-size: 13px !important;
         border-radius: $radius-md !important;
+    }
+}
+
+// ========================================
+// Show Detail Page Table
+// ========================================
+
+.show-page-title {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+    color: $primary;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 44px;
+        height: 2px;
+        background-color: $primary;
+    }
+}
+
+.show-detail-card {
+    border-radius: $radius-lg;
+    border: 1px solid $border-color;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.show-detail-table {
+    margin-bottom: 0;
+
+    tbody tr {
+        border-color: rgba($primary, 0.25);
+    }
+
+    tbody tr:nth-of-type(odd) > * {
+        --bs-table-bg-type: #f8fafc;
+    }
+
+    tbody tr:nth-of-type(even) > * {
+        --bs-table-bg-type: #{$white};
+    }
+
+    th {
+        width: 22%;
+        min-width: 140px;
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        color: $primary;
+        border-right: 1px solid rgba($primary, 0.35);
+    }
+
+    td {
+        padding: 12px 18px;
+        font-size: 14px;
+        color: $text-secondary;
     }
 }

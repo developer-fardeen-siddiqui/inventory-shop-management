@@ -8,7 +8,7 @@
     @can('role-create')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">
             <h3 class="page-title mb-0">{{ __('labels.create_role') }}</h3>
-            <a href="{{ route('admin.role.index') }}" class="btn btn-outline-secondary btn-sm">
+            <a href="{{ route('admin.role.index') }}" class="btn btn-primary btn-sm">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
                 {{ __('buttons.back') }}
             </a>
@@ -30,6 +30,10 @@
                                 />
                             </div>
                         </div>
+                        @php
+                            $oldParents = array_map('strval', (array) old('parents', []));
+                            $oldChildren = array_map('strval', (array) old('children', []));
+                        @endphp
                            <div class="col-12">
                                 <div class="form-check mt-2">
                                     <input type="checkbox" class="form-check-input" id="select-all">
@@ -45,7 +49,8 @@
                                                 <div class="form-check mt-4">
                                                     <input type="checkbox" class="form-check-input parent-checkbox"
                                                         id="parent-{{ $category->id }}" name="parents[]"
-                                                        value="{{ $category->id }}">
+                                                        value="{{ $category->id }}"
+                                                        @checked(in_array((string) $category->id, $oldParents, true))>
                                                     <label class="form-check-label fw-semibold text-primary"
                                                         for="parent-{{ $category->id }}">
                                                         {{ $category->name }}
@@ -63,7 +68,8 @@
                                                                     class="form-check-input child-checkbox rounded-2"
                                                                     id="child-{{ $child->id }}" name="children[]"
                                                                     value="{{ $child->id }}"
-                                                                    data-parent-id="{{ $category->id }}">
+                                                                    data-parent-id="{{ $category->id }}"
+                                                                    @checked(in_array((string) $child->id, $oldChildren, true))>
                                                                     <span class="rol-label-text">{{ $child->name }}</span>
                                                                 </label>
                                                             </div>
