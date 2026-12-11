@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\DataTables\PermissionsDataTable;
+use App\DataTables\PermissionDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Permission\CreatePermissionRequest;
 use App\Http\Requests\Admin\Permission\UpdatePermissionRequest;
@@ -29,7 +29,7 @@ class PermissionController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(PermissionsDataTable $dataTable)
+    public function index(PermissionDataTable $dataTable)
     {
         return $dataTable->render('admin.permission.index');
     }
