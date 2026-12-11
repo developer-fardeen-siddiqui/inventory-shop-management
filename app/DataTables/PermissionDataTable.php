@@ -1,5 +1,4 @@
 <?php
-
 namespace App\DataTables;
 use App\Models\Permission;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;

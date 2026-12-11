@@ -1,6 +1,5 @@
 <?php
 namespace App\DataTables;
-
 use App\Models\Role;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
 use Yajra\DataTables\EloquentDataTable;

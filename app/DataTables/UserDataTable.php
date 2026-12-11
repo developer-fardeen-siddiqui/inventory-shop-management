@@ -1,5 +1,4 @@
 <?php
-
 namespace App\DataTables;
 use App\Enums\StatusEnum;
 use App\Models\User;
