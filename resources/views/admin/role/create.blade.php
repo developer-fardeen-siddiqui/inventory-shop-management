@@ -1,9 +1,6 @@
 @extends('admin.layouts.app')
-
 @section('title', __('labels.create_role'))
-
 @section('page-title', __('labels.create_role'))
-
 @section('content')
     @can('role-create')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">

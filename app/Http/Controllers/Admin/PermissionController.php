@@ -45,7 +45,6 @@ class PermissionController extends Controller
             ->getDataOnBasisOfFilter(['parent_id' => null], false)
             ->pluck('name', 'id')
             ->toArray();
-
         return view('admin.permission.create', compact('parentOptions'));
     }
 
@@ -65,13 +64,11 @@ class PermissionController extends Controller
             DB::beginTransaction();
             $this->permissionRepository->createPermission($permissionDetails);
             DB::commit();
-
             return redirect()
                 ->route('admin.permission.index')
                 ->with('message', trans('app.data_created', ['action' => __('labels.permission')]));
         } catch (Exception $e) {
             DB::rollBack();
-
             return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
@@ -90,7 +87,6 @@ class PermissionController extends Controller
             ->where('id', '!=', $permission->id)
             ->pluck('name', 'id')
             ->toArray();
-
         return view('admin.permission.edit', compact('permission', 'parentOptions'));
     }
 
@@ -123,13 +119,11 @@ class PermissionController extends Controller
             DB::beginTransaction();
             $this->permissionRepository->updatePermission($id, $permissionDetails);
             DB::commit();
-
             return redirect()
                 ->route('admin.permission.index')
                 ->with('message', trans('app.data_updated', ['action' => __('labels.permission')]));
         } catch (Exception $e) {
             DB::rollBack();
-
             return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
@@ -142,7 +136,6 @@ class PermissionController extends Controller
      */
     public function destroy($id)
     {
-
         $this->permissionRepository->deletePermissionById(decrypt($id));
         return redirect()
             ->route('admin.permission.index')

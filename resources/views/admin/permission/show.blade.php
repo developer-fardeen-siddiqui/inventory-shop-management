@@ -1,16 +1,12 @@
 @extends('admin.layouts.app')
-
 @section('title', __('labels.permission'))
-
 @section('page-title', __('labels.permission'))
-
 @section('content')
     @can('permission-show')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">
             <h3 class="page-title show-page-title mb-0">{{ __('labels.permission') }}</h3>
             <x-form.button :href="route('admin.permission.index')" icon="bi-arrow-left" :label="__('buttons.back')" />
         </div>
-
         <div class="col-md-12 dashboard-card-main-col">
             <div class="card no-scale show-detail-card">
                 <div class="card-body p-0 pb-3">

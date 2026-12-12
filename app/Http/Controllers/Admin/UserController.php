@@ -1,19 +1,17 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
-
-use Illuminate\Http\Request;
 use App\DataTables\UserDataTable;
 use App\Enums\StatusEnum;
+use App\Helpers\UserHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\User\CreateUserRequest;
 use App\Http\Requests\Admin\User\UpdateUserRequest;
-use App\Helpers\UserHelper;
 use App\Interfaces\RoleRepositoryInterface;
 use App\Notifications\UserCreateNotification;
 use App\Repositories\UserRepository;
 use DB;
 use Exception;
+use Illuminate\Http\Request;
 
 
 class UserController extends Controller
@@ -56,7 +54,6 @@ class UserController extends Controller
         $statusOptions = StatusEnum::options();
         $defaultStatus = StatusEnum::ACTIVE->value;
         $genderOptions = ['male' => 'Male', 'female' => 'Female', 'other' => 'Other'];
-
         return view('admin.users.create', compact('roles', 'statusOptions', 'defaultStatus', 'genderOptions'));
     }
 
@@ -88,11 +85,9 @@ class UserController extends Controller
             return redirect()->route('admin.users.index')->with('message', trans('app.data_created', ['action' => __('labels.user')]));
         } catch (Exception $e) {
             DB::rollBack();
-
             return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
-
 
     /**
      * Show the form for editing the specified resource.
@@ -107,11 +102,8 @@ class UserController extends Controller
         $userRole = $user->roles->first();
         $statusOptions = StatusEnum::options();
         $genderOptions = ['male' => 'Male', 'female' => 'Female', 'other' => 'Other'];
-
         return view('admin.users.edit', compact('user', 'roles', 'userRole', 'statusOptions', 'genderOptions'));
     }
-
-
 
     /**
      * Show the details of an users by their encrypted ID.
@@ -124,7 +116,6 @@ class UserController extends Controller
         $user = $this->userRepository->getDataById(decrypt($id));
         $user->load(['roles', 'createdBy:id,name', 'updatedBy:id,name']);
         $status = isset($user->status) ? StatusEnum::tryFrom((int) $user->status) : null;
-
         return view('admin.users.show', compact('user', 'status'));
     }
     /**
@@ -155,7 +146,6 @@ class UserController extends Controller
             }
             $roleId = (int) $requestData['role'];
             $user->assignRole($roleId);
-
             DB::commit();
             return redirect()->route('admin.users.index')->with('message', trans('app.data_updated', ['action' => __('labels.user')]));
         } catch (Exception $e) {
@@ -163,7 +153,6 @@ class UserController extends Controller
             return redirect()->back()->with('error', $e->getMessage())->withInput();
         }
     }
-
 
     /**
      * Remove the specified resource from storage.

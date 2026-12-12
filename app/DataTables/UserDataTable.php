@@ -28,7 +28,6 @@ class UserDataTable extends DataTable
                 $status = $row->status instanceof StatusEnum
                     ? $row->status
                     : StatusEnum::tryFrom((int) $row->status);
-
                 return $status
                     ? '<span class="badge bg-' . $status->color() . '">' . $status->label() . '</span>'
                     : 'N/A';
@@ -45,7 +44,6 @@ class UserDataTable extends DataTable
                     $profilePic = asset('storage/profile_images/' . $row->profile_pic);
                     return '<img src="' . e($profilePic) . '" alt="' . e($row->name) . '" width="44" height="44" class="rounded-circle object-fit-cover" />';
                 }
-
                 $initials = strtoupper(substr($row->name ?? 'U', 0, 2));
                 return '<div class="profile-avatar">' . e($initials) . '</div>';
             })->rawColumns(['profile_pic', 'status'])
