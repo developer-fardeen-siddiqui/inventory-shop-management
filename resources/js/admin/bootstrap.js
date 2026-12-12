@@ -1,2 +1,2 @@
 import $ from "jquery";
-window.$ = $;
+window.$ = window.jQuery = $;

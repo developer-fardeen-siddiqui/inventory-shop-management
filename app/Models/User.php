@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\CommanTrait;
+use App\Traits\FormatsTimestamps;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -13,7 +14,7 @@ use Spatie\Permission\Traits\HasRoles;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, SoftDeletes, Notifiable, CommanTrait, HasRoles;
+    use HasFactory, SoftDeletes, Notifiable, CommanTrait, FormatsTimestamps, HasRoles;
 
     /**
      * The attributes that are mass assignable.

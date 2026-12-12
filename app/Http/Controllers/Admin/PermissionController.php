@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\DataTables\PermissionsDataTable;
+use App\DataTables\PermissionDataTable;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\Permission\CreatePermissionRequest;
 use App\Http\Requests\Admin\Permission\UpdatePermissionRequest;
@@ -29,7 +29,7 @@ class PermissionController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index(PermissionsDataTable $dataTable)
+    public function index(PermissionDataTable $dataTable)
     {
         return $dataTable->render('admin.permission.index');
     }
@@ -41,9 +41,12 @@ class PermissionController extends Controller
      */
     public function create()
     {
-        $permissions = $this->permissionRepository->getAllPermissions();
+        $parentOptions = $this->permissionRepository
+            ->getDataOnBasisOfFilter(['parent_id' => null], false)
+            ->pluck('name', 'id')
+            ->toArray();
 
-        return view('admin.permission.create', compact('permissions'));
+        return view('admin.permission.create', compact('parentOptions'));
     }
 
     /**
@@ -56,6 +59,7 @@ class PermissionController extends Controller
     {
         $permissionDetails = $request->only([
             'name',
+            'parent_id',
         ]);
         try {
             DB::beginTransaction();
@@ -81,8 +85,13 @@ class PermissionController extends Controller
     public function edit($id)
     {
         $permission = $this->permissionRepository->getPermissionById(decrypt($id));
+        $parentOptions = $this->permissionRepository
+            ->getDataOnBasisOfFilter(['parent_id' => null], false)
+            ->where('id', '!=', $permission->id)
+            ->pluck('name', 'id')
+            ->toArray();
 
-        return view('admin.permission.edit', compact('permission'));
+        return view('admin.permission.edit', compact('permission', 'parentOptions'));
     }
 
 
@@ -108,6 +117,7 @@ class PermissionController extends Controller
     {
         $permissionDetails = $request->only([
             'name',
+            'parent_id',
         ]);
         try {
             DB::beginTransaction();
