@@ -60,4 +60,8 @@ return [
     'assigned_permissions' => 'Assigned Permissions',
     'no_permissions_assigned' => 'No permissions assigned.',
     'record_id' => 'Id',
+    'permission' => 'Permission',
+    'edit_permission' => 'Edit Permission',
+    'enter_permission_name' => 'Enter permission name',
+    'parent_permission' => 'Parent Permission',
 ];

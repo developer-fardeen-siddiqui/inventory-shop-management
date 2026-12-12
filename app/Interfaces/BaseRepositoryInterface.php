@@ -58,9 +58,10 @@ interface BaseRepositoryInterface
      * function to get the data on the basis of filter provided
      *
      * @param array $filters
+     * @param bool $paginate
      * @return mixed
      */
-    public function getDataOnBasisOfFilter(array $filters);
+    public function getDataOnBasisOfFilter(array $filters, bool $paginate = true);
 
     /**
      * Retrieve all soft-deleted records from the trash.
