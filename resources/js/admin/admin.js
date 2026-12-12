@@ -9,7 +9,6 @@ window.DataTable = DataTable;
 window.Swal = Swal;
 DataTable.use($);
 
-
 $(document).ready(function () {
 
     // ========================================

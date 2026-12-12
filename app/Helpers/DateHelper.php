@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Helpers;
-
 use Carbon\Carbon;
 
 class DateHelper
@@ -19,7 +17,6 @@ class DateHelper
         $format = empty($format) ? config('constants.date_format', 'd-m-Y H:i') : $format;
         return self::$carbonClass::now()->format($format);
     }
-
     /**
      * function to format the date and time
      *
@@ -37,7 +34,6 @@ class DateHelper
         $dateTime = self::$carbonClass::parse($dateTime);
         return $dateTime->format($format);
     }
-
     /**
      * function to parsing the ate tme
      *

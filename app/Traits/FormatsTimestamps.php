@@ -1,9 +1,6 @@
 <?php
-
 namespace App\Traits;
-
 use App\Helpers\DateHelper;
-
 trait FormatsTimestamps
 {
     /**
