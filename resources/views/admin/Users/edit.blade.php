@@ -1,23 +1,18 @@
 @extends('admin.layouts.app')
-
 @section('title', __('labels.edit_user'))
-
 @section('page-title', __('labels.edit_user'))
-
 @section('content')
     @can('user-edit')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">
             <h3 class="page-title mb-0">{{ __('labels.edit_user') }}</h3>
             <x-form.button :href="route('admin.users.index')" icon="bi-arrow-left" :label="__('buttons.back')" />
         </div>
-
         <div class="col-md-12 dashboard-card-main-col">
             <div class="card no-scale">
                 <div class="card-body p-4">
                     <form action="{{ route('admin.users.update', $user->id) }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
-
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
                                 <x-form.input
@@ -28,7 +23,6 @@
                                     required
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.input
                                     type="email"
@@ -39,7 +33,6 @@
                                     required
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.input
                                     type="number"
@@ -50,7 +43,6 @@
                                     required
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.select
                                     name="role"
@@ -60,7 +52,6 @@
                                     required
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.select
                                     name="status"
@@ -69,7 +60,6 @@
                                     :selected="$user->status"
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.input
                                     type="date"
@@ -78,7 +68,6 @@
                                     :value="$user->date_of_birth?->format('Y-m-d')"
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.select
                                     name="gender"
@@ -87,7 +76,6 @@
                                     :selected="$user->gender"
                                 />
                             </div>
-
                             <div class="col-md-6">
                                 <x-form.input
                                     type="file"
@@ -107,7 +95,6 @@
                                     </div>
                                 @endif
                             </div>
-
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label for="address" class="form-label">{{ __('labels.address') }}</label>
@@ -124,7 +111,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="d-flex align-items-center gap-2">
                             <x-form.button type="submit" class="px-3" :label="__('buttons.update')" />
                             <x-form.button :href="route('admin.users.index')" variant="light" class="border px-3" :label="__('buttons.cancel')" />
