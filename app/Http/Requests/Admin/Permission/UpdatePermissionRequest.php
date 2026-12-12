@@ -26,7 +26,7 @@ class UpdatePermissionRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|regex:/^[A-Za-z ]+$/|max:50|unique:permissions,name,' . $this->permission,
+            'name' => 'required|regex:/^[A-Za-z -]+$/|max:50|unique:permissions,name,' . $this->permission,
         ];
     }
 }

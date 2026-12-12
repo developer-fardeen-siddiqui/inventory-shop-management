@@ -91,15 +91,17 @@ class BaseRepository implements BaseRepositoryInterface
      * function to get the data of the basis of filter passed
      *
      * @param array $filters
+     * @param bool $paginate
      * @return mixed
      */
-    public function getDataOnBasisOfFilter(array $filters)
+    public function getDataOnBasisOfFilter(array $filters, bool $paginate = true)
     {
         $query = $this->model::query();
         foreach ($filters as $key => $value) {
             $query->where($key, $value);
         }
-        return $query->paginate($this->pagination);
+
+        return $paginate ? $query->paginate($this->pagination) : $query->get();
     }
 
     /**

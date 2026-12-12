@@ -5,8 +5,12 @@ namespace App\Repositories;
 use App\Models\Permission;
 use App\Interfaces\PermissionRepositoryInterface;
 
-class PermissionRepository implements PermissionRepositoryInterface
+class PermissionRepository extends BaseRepository implements PermissionRepositoryInterface
 {
+    public function __construct(Permission $permission)
+    {
+        parent::__construct($permission);
+    }
 
     /**
      * Get all Permissions including Parent and Child permissions

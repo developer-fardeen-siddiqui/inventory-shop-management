@@ -4,7 +4,7 @@
     'options' => [],
     'selected' => null,
     'id' => null,
-    'placeholder' => 'Select Option',
+    'placeholder' => '--- Select ---',
     'required' => false,
     'disabled' => false,
     'multiple' => false,

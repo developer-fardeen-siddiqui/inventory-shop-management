@@ -1,19 +1,12 @@
 @extends('admin.layouts.app')
-
 @section('title', __('labels.edit_role'))
-
 @section('page-title', __('labels.edit_role'))
-
 @section('content')
     @can('role-edit')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">
             <h3 class="page-title mb-0">{{ __('labels.edit_role') }}</h3>
-            <a href="{{ route('admin.role.index') }}" class="btn btn-primary btn-sm">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                {{ __('buttons.back') }}
-            </a>
+            <x-form.button :href="route('admin.role.index')" icon="bi-arrow-left" :label="__('buttons.back')" />
         </div>
-
         <div class="col-md-12 dashboard-card-main-col">
             <div class="card no-scale">
                 <div class="card-body p-4">
@@ -32,12 +25,10 @@
                                 />
                             </div>
                         </div>
-
                         @php
                             $selectedParents = array_map('strval', old() ? (array) old('parents', []) : $rolePermissionIds);
                             $selectedChildren = array_map('strval', old() ? (array) old('children', []) : $rolePermissionIds);
                         @endphp
-
                         <div class="col-12">
                             <div class="form-check mt-2">
                                 <input type="checkbox" class="form-check-input" id="select-all">
@@ -45,7 +36,6 @@
                                     {{ __('labels.select_all') }}
                                 </label>
                             </div>
-
                             <div id="category-checkboxes" class="mt-4">
                                 @foreach ($permissions['children'] as $category)
                                     @if ($category->parent_id === null)
@@ -99,12 +89,8 @@
                         </div>
 
                         <div class="d-flex align-items-center gap-2">
-                            <button type="submit" class="btn btn-primary btn-sm px-3">
-                                {{ __('buttons.update') }}
-                            </button>
-                            <a href="{{ route('admin.role.index') }}" class="btn btn-light border btn-sm px-3">
-                                {{ __('buttons.cancel') }}
-                            </a>
+                            <x-form.button type="submit" class="px-3" :label="__('buttons.update')" />
+                            <x-form.button :href="route('admin.role.index')" variant="light" class="border px-3" :label="__('buttons.cancel')" />
                         </div>
                     </form>
                 </div>

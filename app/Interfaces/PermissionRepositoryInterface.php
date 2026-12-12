@@ -2,7 +2,7 @@
 
 namespace App\Interfaces;
 
-interface PermissionRepositoryInterface
+interface PermissionRepositoryInterface extends BaseRepositoryInterface
 {
     /**
      * Retrieve all permissions (parent and child).

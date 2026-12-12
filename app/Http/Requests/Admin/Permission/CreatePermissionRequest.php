@@ -26,7 +26,6 @@ class CreatePermissionRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|regex:/^[A-Za-z ]+$/|max:50|unique:permissions,name',
-        ];
+            'name' => 'required|regex:/^[A-Za-z -]+$/|max:50|unique:permissions,name',        ];
     }
 }
