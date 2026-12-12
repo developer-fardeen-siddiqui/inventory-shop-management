@@ -79,7 +79,7 @@ class UserDataTable extends DataTable
             ->setTableId('users')
             ->columns($this->getColumns())
             ->minifiedAjax()
-            ->dom("<'search-bar-wrapper'Bf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
+            ->dom("<'dt-buttons-wrapper'B><'search-bar-wrapper'lf>r<'table-wrapper yajra-table-custom-class table-responsive'tr><'pagination-wrapper'p>")
             ->orderBy(1);
         $buttons = [];
         if ($userCreate) {
@@ -93,6 +93,7 @@ class UserDataTable extends DataTable
                 'processing' => false,
                 'language' => [
                     'searchPlaceholder' => __('labels.search'),
+                    'lengthMenu' => 'Show _MENU_ entries',
                 ],
             ]);
     }
