@@ -1634,6 +1634,11 @@ a:focus-visible {
 // Theme Button Overrides
 // ========================================
 
+:root {
+    --bs-primary: #{$primary};
+    --bs-primary-rgb: 79, 70, 229;
+}
+
 .btn-primary {
     --bs-btn-bg: #{$primary};
     --bs-btn-border-color: #{$primary};
@@ -1767,5 +1772,311 @@ a:focus-visible {
         border-radius: $radius-sm;
         padding: 7px 10px;
         font-size: 13px;
+    }
+}
+
+// ========================================
+// Dynamic Form & Permission Cards
+// ========================================
+
+.form-group {
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 6px;
+    }
+
+    .required {
+        color: $danger;
+        margin-left: 2px;
+    }
+
+    .form-control,
+    .form-select {
+        border-radius: $radius-md;
+        border-color: $border-color;
+
+        &:focus {
+            border-color: $primary;
+            box-shadow: 0 0 0 0.2rem rgba($primary, 0.15);
+        }
+    }
+}
+
+.form-check-input {
+    cursor: pointer;
+
+    &:checked,
+    &:indeterminate {
+        background-color: $primary;
+        border-color: $primary;
+    }
+
+    &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 0.2rem rgba($primary, 0.2);
+    }
+}
+
+.roles-area {
+    .form-check-label {
+        cursor: pointer;
+    }
+}
+
+.role-child-checkbox {
+    label.form-check-label {
+        position: relative;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 14px !important;
+        border-color: $border-color !important;
+        background-color: $white;
+        color: $text-primary;
+        cursor: pointer;
+        transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            border-color: $primary !important;
+        }
+
+        &:has(.form-check-input:checked) {
+            border-color: $primary !important;
+            background-color: rgba($primary, 0.1);
+            color: $primary;
+            font-weight: 500;
+        }
+    }
+
+    .form-check-input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        margin: 0;
+    }
+}
+
+// ========================================
+// Toast Notification (Toaster)
+// ========================================
+
+.admin-toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 360px;
+    width: calc(100vw - 32px);
+    pointer-events: none;
+}
+
+.admin-toast {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: $white;
+    border: 1px solid $border-color;
+    border-left-width: 4px;
+    border-radius: $radius-md;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    &.show {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    &.admin-toast-success {
+        border-left-color: $success;
+
+        .admin-toast-icon {
+            color: $success;
+        }
+
+        .admin-toast-progress {
+            background-color: $success;
+        }
+    }
+
+    &.admin-toast-error {
+        border-left-color: $danger;
+
+        .admin-toast-icon {
+            color: $danger;
+        }
+
+        .admin-toast-progress {
+            background-color: $danger;
+        }
+    }
+}
+
+.admin-toast-icon {
+    font-size: 20px;
+    line-height: 1;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.admin-toast-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-toast-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 2px;
+}
+
+.admin-toast-message {
+    font-size: 13px;
+    color: $text-secondary;
+    word-break: break-word;
+}
+
+.admin-toast-close {
+    border: none;
+    background: transparent;
+    color: $text-secondary;
+    padding: 2px;
+    line-height: 1;
+    font-size: 12px;
+    flex-shrink: 0;
+
+    &:hover {
+        color: $text-primary;
+    }
+}
+
+.admin-toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    transform-origin: left;
+    animation: adminToastProgress linear forwards;
+}
+
+@keyframes adminToastProgress {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0);
+    }
+}
+
+// ========================================
+// Compact SweetAlert2 Modal
+// ========================================
+
+.swal2-popup {
+    width: 350px !important;
+    max-width: calc(100vw - 32px) !important;
+    padding: 18px 20px !important;
+    border-radius: $radius-lg !important;
+    font-size: 14px !important;
+
+    .swal2-icon {
+        font-size: 10px !important;
+        margin: 4px auto 12px !important;
+    }
+
+    .swal2-title {
+        font-size: 18px !important;
+        padding: 0 0 6px !important;
+    }
+
+    .swal2-html-container {
+        font-size: 13px !important;
+        margin: 0 0 12px !important;
+    }
+
+    .swal2-actions {
+        margin-top: 10px !important;
+        gap: 8px;
+    }
+
+    .swal2-styled {
+        padding: 7px 16px !important;
+        font-size: 13px !important;
+        border-radius: $radius-md !important;
+    }
+}
+
+// ========================================
+// Show Detail Page Table
+// ========================================
+
+.show-page-title {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 8px;
+    color: $primary;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 44px;
+        height: 2px;
+        background-color: $primary;
+    }
+}
+
+.show-detail-card {
+    border-radius: $radius-lg;
+    border: 1px solid $border-color;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.show-detail-table {
+    margin-bottom: 0;
+
+    tbody tr {
+        border-color: rgba($primary, 0.25);
+    }
+
+    tbody tr:nth-of-type(odd) > * {
+        --bs-table-bg-type: #f8fafc;
+    }
+
+    tbody tr:nth-of-type(even) > * {
+        --bs-table-bg-type: #{$white};
+    }
+
+    th {
+        width: 22%;
+        min-width: 140px;
+        padding: 12px 18px;
+        font-size: 14px;
+        font-weight: 600;
+        color: $primary;
+        border-right: 1px solid rgba($primary, 0.35);
+    }
+
+    td {
+        padding: 12px 18px;
+        font-size: 14px;
+        color: $text-secondary;
     }
 }

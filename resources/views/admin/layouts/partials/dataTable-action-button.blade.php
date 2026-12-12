@@ -44,7 +44,7 @@
 
             @if (!empty($deleteRoute))
                 <li>
-                    <form action="{{ $deleteRoute }}" method="POST" onsubmit="return confirm('Are you sure?');">
+                    <form action="{{ $deleteRoute }}" method="POST" class="delete-confirm-form">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="dropdown-item d-flex align-items-center gap-2 text-danger">

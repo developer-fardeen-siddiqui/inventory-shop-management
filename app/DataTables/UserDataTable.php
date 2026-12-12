@@ -26,7 +26,6 @@ class UserDataTable extends DataTable
                 if (!isset($row->status)) {
                     return 'N/A';
                 }
-
                 $status = $row->status instanceof StatusEnum
                     ? $row->status
                     : StatusEnum::tryFrom((int) $row->status);

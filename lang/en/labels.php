@@ -53,4 +53,11 @@ return [
     'phone_number' => 'Phone Number',
     'role' => 'Role',
     'status' => 'Status',
+    'enter_role_name' => 'Enter role name',
+    'select_all' => 'Select All',
+    'edit_role' => 'Edit Role',
+    'role_details' => 'Role Details',
+    'assigned_permissions' => 'Assigned Permissions',
+    'no_permissions_assigned' => 'No permissions assigned.',
+    'record_id' => 'Id',
 ];
