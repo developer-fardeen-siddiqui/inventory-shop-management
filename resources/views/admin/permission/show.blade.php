@@ -8,10 +8,7 @@
     @can('permission-show')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">
             <h3 class="page-title show-page-title mb-0">{{ __('labels.permission') }}</h3>
-            <a href="{{ route('admin.permission.index') }}" class="btn btn-primary btn-sm">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                {{ __('buttons.back') }}
-            </a>
+            <x-form.button :href="route('admin.permission.index')" icon="bi-arrow-left" :label="__('buttons.back')" />
         </div>
 
         <div class="col-md-12 dashboard-card-main-col">

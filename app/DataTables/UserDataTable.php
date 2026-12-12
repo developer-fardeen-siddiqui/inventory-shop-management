@@ -3,7 +3,6 @@ namespace App\DataTables;
 use App\Enums\StatusEnum;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
-use Vite;
 use Yajra\DataTables\EloquentDataTable;
 use Yajra\DataTables\Html\Builder as HtmlBuilder;
 use Yajra\DataTables\Html\Button;
@@ -42,12 +41,13 @@ class UserDataTable extends DataTable
                     $query->where('status', config('constants.in_active_status_value'));
                 }
             })->addColumn('profile_pic', function ($row) {
-                $profilePic =  asset('storage/profile_images/' . $row->profile_pic);
                 if (!empty($row->profile_pic)) {
-                    return '<img src=' . $profilePic . ' border="0" width="80" height="80" class="rounded-circle" />';
+                    $profilePic = asset('storage/profile_images/' . $row->profile_pic);
+                    return '<img src="' . e($profilePic) . '" alt="' . e($row->name) . '" width="44" height="44" class="rounded-circle object-fit-cover" />';
                 }
-                $defaultImage = Vite::asset(config('constants.default_image'));
-                return '<img src=' . $defaultImage . '>';
+
+                $initials = strtoupper(substr($row->name ?? 'U', 0, 2));
+                return '<div class="profile-avatar">' . e($initials) . '</div>';
             })->rawColumns(['profile_pic', 'status'])
             ->addColumn('role', function ($row) {
                 return  isset($row->roles->first()->name) ? ucwords($row->roles->first()->name) : "N/A";

@@ -8,10 +8,7 @@
     @can('permission-edit')
         <div class="gap-2 pb-2 mb-4 d-flex align-items-center justify-content-between">
             <h3 class="page-title mb-0">{{ __('labels.edit_permission') }}</h3>
-            <a href="{{ route('admin.permission.index') }}" class="btn btn-primary btn-sm">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                {{ __('buttons.back') }}
-            </a>
+            <x-form.button :href="route('admin.permission.index')" icon="bi-arrow-left" :label="__('buttons.back')" />
         </div>
 
         <div class="col-md-12 dashboard-card-main-col">
@@ -43,12 +40,8 @@
                         </div>
 
                         <div class="d-flex align-items-center gap-2">
-                            <button type="submit" class="btn btn-primary btn-sm px-3">
-                                {{ __('buttons.update') }}
-                            </button>
-                            <a href="{{ route('admin.permission.index') }}" class="btn btn-light border btn-sm px-3">
-                                {{ __('buttons.cancel') }}
-                            </a>
+                            <x-form.button type="submit" class="px-3" :label="__('buttons.update')" />
+                            <x-form.button :href="route('admin.permission.index')" variant="light" class="border px-3" :label="__('buttons.cancel')" />
                         </div>
                     </form>
                 </div>

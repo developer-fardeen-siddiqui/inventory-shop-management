@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
 use App\DataTables\UserDataTable;
+use App\Enums\StatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\User\CreateUserRequest;
 use App\Http\Requests\Admin\User\UpdateUserRequest;
@@ -51,8 +52,12 @@ class UserController extends Controller
      */
     public function create()
     {
-        $roles = $this->roleRepository->getAllRoles();
-        return view('admin.users.create', compact('roles'));
+        $roles = $this->roleRepository->getAllRoles()->pluck('name', 'id')->toArray();
+        $statusOptions = StatusEnum::options();
+        $defaultStatus = StatusEnum::ACTIVE->value;
+        $genderOptions = ['male' => 'Male', 'female' => 'Female', 'other' => 'Other'];
+
+        return view('admin.users.create', compact('roles', 'statusOptions', 'defaultStatus', 'genderOptions'));
     }
 
     /**
@@ -97,10 +102,13 @@ class UserController extends Controller
      */
     public function edit($id)
     {
-        $roles = $this->roleRepository->getAllRoles();
+        $roles = $this->roleRepository->getAllRoles()->pluck('name', 'id')->toArray();
         $user = $this->userRepository->getDataById(decrypt($id));
         $userRole = $user->roles->first();
-        return view('admin.users.edit', compact('user', 'roles', 'userRole'));
+        $statusOptions = StatusEnum::options();
+        $genderOptions = ['male' => 'Male', 'female' => 'Female', 'other' => 'Other'];
+
+        return view('admin.users.edit', compact('user', 'roles', 'userRole', 'statusOptions', 'genderOptions'));
     }
 
 
@@ -114,7 +122,10 @@ class UserController extends Controller
     public function show($id)
     {
         $user = $this->userRepository->getDataById(decrypt($id));
-        return view('admin.users.show', compact('user'));
+        $user->load(['roles', 'createdBy:id,name', 'updatedBy:id,name']);
+        $status = isset($user->status) ? StatusEnum::tryFrom((int) $user->status) : null;
+
+        return view('admin.users.show', compact('user', 'status'));
     }
     /**
      * Update the specified resource in storage.
