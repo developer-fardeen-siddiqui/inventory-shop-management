@@ -21,7 +21,7 @@
                         <table class="table table-striped mb-0 show-detail-table">
                             <tbody>
                                 <tr>
-                                    <th>{{ __('labels.record_id') }}</th>
+                                    <th>{{ __('labels.sr_no') }}</th>
                                     <td>{{ $role->id }}</td>
                                 </tr>
                                 <tr>
@@ -30,11 +30,11 @@
                                 </tr>
                                 <tr>
                                     <th>{{ __('labels.created_at') }}</th>
-                                    <td>{{ $role->created_at?->format('d-m-Y H:i') ?? 'N/A' }}</td>
+                                    <td>{{ $role->created_at }}</td>
                                 </tr>
                                 <tr>
                                     <th>{{ __('labels.updated_at') }}</th>
-                                    <td>{{ $role->updated_at?->format('d-m-Y H:i') ?? 'N/A' }}</td>
+                                    <td>{{ $role->updated_at }}</td>
                                 </tr>
                             </tbody>
                         </table>

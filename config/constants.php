@@ -26,4 +26,5 @@ return [
     'profile_image_folder_name' => 'profile_images',
     // 'company_logo' => 'resources/images/logo.svg',
     'trash_page'=> 'trash',
+    'date_format' => 'd-m-Y H:i',
 ];
