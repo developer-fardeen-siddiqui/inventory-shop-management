@@ -18,6 +18,10 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get('/', function () {
     return redirect('/admin/login');
 });
+
+ /**shops */
+        Route::view('shops/create', 'admin.shop.create')->name('shops.create');
+    
 Route::prefix('admin')->name('admin.')->group(function () {
     /**login view routes */
     Route::get('/login', [AuthController::class, 'loginView'])->name('login');
@@ -49,5 +53,6 @@ Route::middleware(['admin'])->group(function () {
         Route::resource('role', RoleController::class);
              /**users */
         Route::resource('users', UserController::class);
+       
     });
 });

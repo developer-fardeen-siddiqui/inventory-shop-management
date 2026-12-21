@@ -2080,3 +2080,141 @@ a:focus-visible {
         color: $text-secondary;
     }
 }
+
+// ========================================
+// Two-Step Shop Wizard Form
+// ========================================
+
+.shop-wizard-card {
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+}
+
+.shop-public-wrapper {
+    min-height: 100vh;
+    background-color: $body-bg;
+    padding: 36px 16px;
+}
+
+.shop-public-container {
+    width: 100%;
+    max-width: 880px;
+    margin: 0 auto;
+}
+
+.wizard-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 560px;
+    margin: 0 auto;
+    gap: 16px;
+}
+
+.wizard-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+
+    .wizard-step-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background-color: #f1f5f9;
+        border: 1px solid $border-color;
+        color: $text-secondary;
+        font-size: 14px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+
+        .step-check {
+            display: none;
+            font-size: 16px;
+        }
+    }
+
+    .wizard-step-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: $text-secondary;
+        transition: color 0.25s ease;
+    }
+
+    &.active {
+        .wizard-step-circle {
+            background-color: $primary;
+            border-color: $primary;
+            color: $white;
+            box-shadow: 0 4px 12px rgba($primary, 0.25);
+        }
+
+        .wizard-step-label {
+            color: $text-primary;
+        }
+    }
+
+    &.completed {
+        .wizard-step-circle {
+            background-color: $primary;
+            border-color: $primary;
+            color: $white;
+
+            .step-number {
+                display: none;
+            }
+
+            .step-check {
+                display: inline-block;
+            }
+        }
+
+        .wizard-step-label {
+            color: $text-primary;
+        }
+    }
+}
+
+.wizard-connector {
+    flex: 1;
+    height: 2px;
+    background-color: $border-color;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 2px;
+
+    .wizard-connector-fill {
+        width: 0%;
+        height: 100%;
+        background-color: $primary;
+        transition: width 0.3s ease;
+    }
+
+    &.active .wizard-connector-fill {
+        width: 100%;
+    }
+}
+
+.wizard-divider {
+    border-color: $border-color;
+    opacity: 1;
+}
+
+.wizard-section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: $text-primary;
+}
+
+.wizard-pane {
+    display: none;
+
+    &.active {
+        display: block;
+    }
+}

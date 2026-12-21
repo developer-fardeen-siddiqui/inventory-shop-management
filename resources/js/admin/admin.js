@@ -260,6 +260,22 @@ $(document).ready(function () {
         });
     });
 
+    // Two-Step Shop Wizard
+    const setStep = (s2) => {
+        $('.wizard-pane').each((i, el) => $(el).toggleClass('active', i === +s2));
+        $('#shopWizardStepper .wizard-step').eq(0).toggleClass('active', !s2).toggleClass('completed', s2);
+        $('#shopWizardStepper .wizard-step').eq(1).toggleClass('active', s2);
+        $('#shopWizardConnector').toggleClass('active', s2);
+        $('#wizardStepCounter').text(`Step ${s2 ? 2 : 1} of 2`);
+        $('#wizardPrevBtn, #wizardSubmitBtn').toggleClass('d-none', !s2);
+        $('#wizardNextBtn').toggleClass('d-none', s2);
+    };
+    $('#wizardNextBtn').on('click', () => {
+        const bad = $('.wizard-pane.active :input').get().find((el) => !el.checkValidity());
+        bad ? bad.reportValidity() : setStep(true);
+    });
+    $('#wizardPrevBtn').on('click', () => setStep(false));
+
 });
 
 
