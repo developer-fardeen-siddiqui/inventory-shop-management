@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\ShopController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,8 +20,8 @@ Route::get('/', function () {
     return redirect('/admin/login');
 });
 
- /**shops */
-        Route::view('shops/create', 'admin.shop.create')->name('shops.create');
+/**shops */
+Route::get('shops/create', [ShopController::class, 'create'])->name('shops.create');
     
 Route::prefix('admin')->name('admin.')->group(function () {
     /**login view routes */

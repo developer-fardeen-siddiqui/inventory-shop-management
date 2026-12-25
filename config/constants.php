@@ -27,4 +27,12 @@ return [
     // 'company_logo' => 'resources/images/logo.svg',
     'trash_page'=> 'trash',
     'date_format' => 'd-m-Y H:i',
+    'business_types' => [
+        'retail' => 'Retail Store',
+        'wholesale' => 'Wholesale',
+        'supermarket' => 'Supermarket / Grocery',
+        'pharmacy' => 'Pharmacy / Medical',
+        'electronics' => 'Electronics',
+        'other' => 'Other',
+    ],
 ];
